@@ -1,7 +1,5 @@
 # SnapLink
-
-**Day 01 of 30** · GitHub Project Challenge · [Keerthivasan A](https://github.com/keerthivasan-art)
-
+GitHub Project: [Keerthivasan A](https://github.com/keerthivasan-art)
 SnapLink is a personal URL shortener built with React, Node.js and SQLite. Turn a long URL into a memorable shortcut like `/s/portfolio`, then track how often you use it.
 
 > **Local use only.** Short links work on the computer running SnapLink while the server is active. Saved links and click counts persist after you restart it.
