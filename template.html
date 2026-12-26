@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SnapLink • My links</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232557ee'/%3E%3Cpath d='M14 12L18 8A5 5 0 0 1 25 15L21 19M11 13L7 17A5 5 0 0 0 14 24L18 20M12 20L20 12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --page: #f7f9fd;
+      --card: white;
+      --line: #dfe5f0;
+      --ink: #101d39;
+      --muted: #586987;
+      --blue: #2459ed;
+      --wash: #eaf2ff;
+      --grid: #5289fc17;
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font:
+        15px "Segoe UI",
+        Arial,
+        sans-serif;
+    }
+    .dark {
+      --page: #0c1323;
+      --card: #141f35;
+      --line: #2b3b55;
+      --ink: #f3f6ff;
+      --muted: #adbed9;
+      --blue: #88acff;
+      --wash: #192e55;
+      color-scheme: dark;
+    }
+    main {
+      width: min(94%, 1000px);
+      margin: auto;
+    }
+    header,
+    b,
+    em,
+    button,
+    small,
+    label,
+    form,
+    section,
+    h2,
+    article {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      height: 96px;
+      margin-bottom: 22px;
+    }
+    b {
+      font-size: 26px;
+      letter-spacing: -1.3px;
+      gap: 0;
+      margin-right: auto;
+    }
+    span,
+    a {
+      color: var(--blue);
+    }
+    em,
+    button {
+      justify-content: center;
+      border-radius: 12px;
+      height: 40px;
+      width: 40px;
+    }
+    em,
+    form button {
+      background: #2459ed;
+      color: white;
+    }
+    b em {
+      margin-right: 10px;
+      box-shadow: 0 4px 10px #2459ed33;
+    }
+    em svg {
+      width: 23px;
+      height: 23px;
+    }
+    small,
+    center,
+    p,
+    label {
+      color: var(--muted);
+    }
+    small {
+      font-size: 14px;
+    }
+    header small {
+      margin-right: 14px;
+    }
+    button,
+    label,
+    .list,
+    aside {
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    button {
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.18s;
+      font: inherit;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      color: var(--blue);
+      box-shadow: 0 4px 12px #23478516;
+    }
+    aside {
+      position: relative;
+      overflow: hidden;
+      padding: 46px;
+      border-radius: 28px;
+      background:
+        linear-gradient(105deg, var(--card) 3%, transparent 85%),
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px), var(--wash);
+      background-size:
+        auto,
+        32px 32px,
+        32px 32px,
+        auto;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: -0.055em;
+      margin: 0;
+    }
+    p {
+      margin: 12px 0 36px;
+      font-size: 17px;
+    }
+    .art {
+      position: absolute;
+      right: 10%;
+      top: 50px;
+      transform: rotate(-32deg);
+      width: 190px;
+      height: 80px;
+      filter: drop-shadow(0 12px 9px #1549d733);
+    }
+    u {
+      position: absolute;
+      width: 116px;
+      height: 72px;
+      border-radius: 44px;
+      border: 17px solid #386eff;
+      box-shadow:
+        inset 0 6px 0 #1541be,
+        0 7px 0 #1541be;
+      border-top-color: #5889ff;
+    }
+    u + u {
+      right: 0;
+      border-color: #91bcff;
+      box-shadow:
+        inset 0 6px 0 #6593f6,
+        0 7px 0 #6593f6;
+    }
+    u:last-child {
+      left: 0;
+      clip-path: inset(45% 0 0);
+      border-color: #386eff;
+      box-shadow: 0 7px 0 #1541be;
+    }
+    form {
+      position: relative;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 9px;
+      box-shadow: 0 9px 26px #173a8114;
+      border: 1px solid var(--line);
+    }
+    label {
+      height: 44px;
+      border-radius: 12px;
+      padding: 0 14px;
+      min-width: 0;
+    }
+    form label {
+      flex: 1;
+      border: none;
+      border-radius: 0;
+    }
+    form label:first-child {
+      flex: 2;
+      border-right: 1px solid var(--line);
+    }
+    label:focus-within {
+      outline: 2px solid var(--blue);
+    }
+    input {
+      background: none;
+      color: var(--ink);
+      border: none;
+      outline: none;
+      font: inherit;
+      width: 100%;
+      min-width: 0;
+    }
+    input::placeholder {
+      color: var(--muted);
+    }
+    svg {
+      flex: none;
+    }
+    form button,
+    form button:hover {
+      width: auto;
+      padding: 0 26px;
+      height: 52px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: 0;
+    }
+    section {
+      justify-content: space-between;
+      margin: 40px 0 18px;
+    }
+    h2 {
+      letter-spacing: -0.8px;
+      margin: 0;
+      font-size: 25px;
+    }
+    h2 span {
+      background: var(--wash);
+      font-size: 14px;
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+    .list {
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    center {
+      padding: 50px 10px;
+    }
+    center em,
+    article em {
+      background: var(--wash);
+      color: var(--blue);
+    }
+    center em {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      transform: rotate(-7deg);
+    }
+    h3 {
+      color: var(--ink);
+      margin: 20px 0 8px;
+    }
+    article {
+      padding: 20px;
+      gap: 14px;
+    }
+    article + article {
+      border-top: 1px solid var(--line);
+    }
+    article div {
+      flex: 1;
+      min-width: 0;
+    }
+    article div small,
+    a {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    a {
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    article button:last-child:hover {
+      color: #ef4455;
+    }
+    output:not(:empty) {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--card);
+      padding: 14px 22px;
+      border-radius: 12px;
+    }
+    @media (max-width: 810px) {
+      .art {
+        right: 4%;
+        transform: scale(0.65) rotate(-32deg);
+      }
+      aside {
+        padding: 28px;
+      }
+    }
+    @media (max-width: 690px) {
+      .art {
+        display: none;
+      }
+      header {
+        height: 72px;
+        margin: 0;
+      }
+      header small {
+        font-size: 12px;
+        margin: 0;
+      }
+      header small svg {
+        display: none;
+      }
+      b {
+        font-size: 21px;
+      }
+      aside {
+        padding: 24px 16px;
+      }
+      form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      form label,
+      form label:first-child {
+        flex: auto;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      p {
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+      section {
+        margin-top: 24px;
+      }
+      section label {
+        width: 48%;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      article {
+        flex-wrap: wrap;
+      }
+      article div {
+        flex-basis: 70%;
+      }
+      article > small {
+        margin-right: auto;
+      }
+    }
+  </style>
+<main><h2>Loading SnapLink…</h2><noscript>Enable JavaScript to open SnapLink.</noscript></main>
+<p id="failure" role="alert" hidden style="text-align:center"></p>
+<script>
+window.addEventListener('error',function(e){
+ const notice=document.getElementById('failure');
+ notice.hidden=false;
+ notice.textContent='SnapLink could not load. '+(e.message||'Check your browser settings.')+' Reload with Ctrl + F5.';
+});
+</script>
+<!-- scripts -->
+</html>
